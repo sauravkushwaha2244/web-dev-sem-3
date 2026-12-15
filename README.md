@@ -14,6 +14,7 @@ A collection of Node.js and browser JavaScript lab experiments covering events, 
   - [Experiment 5: CRUD with HTTP Methods](#experiment-5-crud-with-http-methods)
   - [Experiment 6: Express Routing](#experiment-6-express-routing)
 - [Assignment 2: Student Events](#assignment-2-student-events)
+- [Student API Assignment](#student-api-assignment)
 - [Browser Assignments and Classwork](#browser-assignments-and-classwork)
   - [Assignment 1: Quiz Forms](#assignment-1-quiz-forms)
   - [JavaScript Basics](#javascript-basics)
@@ -25,7 +26,7 @@ A collection of Node.js and browser JavaScript lab experiments covering events, 
 
 ## Project Structure
 
-- [Assignments](assignments/) contains the quiz forms and student session events assignments.
+- [Assignments](assignments/) contains the quiz forms, student session events, and student REST API assignments.
 - [Experiments](experiments/) contains the numbered Node.js labs.
 - [Classwork](classwork/) contains JavaScript, DOM and events practice, miscellaneous examples, and reference material.
 
@@ -41,7 +42,7 @@ A collection of Node.js and browser JavaScript lab experiments covering events, 
 | 06 | Express routes serving separate HTML pages | [Express routing](experiments/experiment-06-express-routing/). |
 | 07 | Create studentDB and its students collection | No matching file found. |
 | 08 | Run CRUD operations on the students collection | No matching file found. |
-| 09 | Build a student REST API with Express and MongoDB | No matching file found. |
+| 09 | Build a student REST API with Express and MongoDB | The [Student API Assignment](assignments/api_assignment/) covers Express routes and stores records in memory. The syllabus also requires MongoDB. |
 | 10 | Publish the Express and MongoDB project | No matching project found. |
 
 ## Prerequisites
@@ -233,6 +234,24 @@ Exiting application
 ```
 
 ---
+
+## Student API Assignment
+
+The Express app lists, adds, updates, and deletes student records. It also supports looking up a student by ID. Records are stored in memory and reset when the server restarts.
+
+Run from the repository root:
+
+~~~bash
+npm ci --prefix assignments/api_assignment
+node assignments/api_assignment/server.js
+~~~
+
+Open [the students endpoint](http://localhost:3000/students). Experiments 5 and 6 also use port 3000. Run one server at a time.
+
+Source: [Vatsal Dubey's api_assignment](https://github.com/vatsaldubeywk-sys/web-dev-sem-3/tree/11f5e3f7360817d2c23a78af0fe361ab5855dd2b/api_assignment).
+
+---
+
 
 ## Browser Assignments and Classwork
 
