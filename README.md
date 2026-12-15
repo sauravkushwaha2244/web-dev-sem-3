@@ -4,50 +4,45 @@ A collection of Node.js and browser JavaScript lab experiments covering events, 
 
 ## Table of Contents
 - [Project Structure](#project-structure)
+- [Syllabus Coverage](#syllabus-coverage)
 - [Prerequisites](#prerequisites)
 - [Node.js Experiments](#nodejs-experiments)
   - [Experiment 1: Event Emitter](#experiment-1-event-emitter)
   - [Experiment 2: File System](#experiment-2-file-system)
   - [Experiment 3: Basic HTTP Server](#experiment-3-basic-http-server)
+  - [Experiment 4: GraphQL API](#experiment-4-graphql-api)
   - [Experiment 5: CRUD with HTTP Methods](#experiment-5-crud-with-http-methods)
   - [Experiment 6: Express Routing](#experiment-6-express-routing)
-  - [Assignment 2: Student Events](#assignment-2-student-events)
-- [Browser Experiments](#browser-experiments)
+- [Assignment 2: Student Events](#assignment-2-student-events)
+- [Browser Assignments and Classwork](#browser-assignments-and-classwork)
   - [Assignment 1: Quiz Forms](#assignment-1-quiz-forms)
   - [JavaScript Basics](#javascript-basics)
   - [DOM and Events](#dom-and-events)
 - [Miscellaneous Files](#miscellaneous-files)
 - [Quick Reference](#quick-reference)
 
-> **Note:** Experiment 4 is not included in this repository.
-
 ---
 
 ## Project Structure
 
-```
-web-dev-sem-3-main/
-|-- assignment-2/
-|   `-- assignment2.js              # Student session events
-|-- exp5/
-|   `-- exp5.js                     # CRUD server (GET/POST/PUT/DELETE)
-|-- experiment-6/
-|   |-- server.js                   # Express server
-|   |-- home.html
-|   |-- about.html
-|   |-- contact.html
-|   `-- package.json
-`-- web-dev-sem-3/
-    |-- exp1-event-emitter/         # Experiment 1
-    |-- exp2-file-system/           # Experiment 2 (sync, async, promises)
-    |-- exp-3-https/                # Experiment 3
-    |-- assignment_1/               # Quiz forms (HTML, CSS, JS)
-    |-- js-basics/                  # Intro, calculator, forms, tic-tac-toe, window events
-    |-- dom-and-events/             # DOM basics, mouse, keyboard, window events
-    |-- misc/                       # Practice scripts
-    |-- nodemon.json
-    `-- package.json
-```
+- [Assignments](assignments/) contains the quiz forms and student session events assignments.
+- [Experiments](experiments/) contains the numbered Node.js labs.
+- [Classwork](classwork/) contains JavaScript, DOM and events practice, miscellaneous examples, and reference material.
+
+## Syllabus coverage
+
+| No. | Syllabus topic | Existing work |
+| --- | --- | --- |
+| 01 | Custom events, DOM-like events, and event loop | [Event emitter and button simulation](experiments/experiment-01-event-emitter/). The event-loop timing exercise is missing. |
+| 02 | File CRUD with Node's fs module | [File system examples](experiments/experiment-02-file-system/). Several operations are shown as commented examples. |
+| 03 | Basic HTTP server with headers and a status code | [HTTP server](experiments/experiment-03-http-server/). The existing example uses a holiday greeting as its response body. |
+| 04 | Basic GraphQL API | [GraphQL student API](experiments/experiment-04-graphql/). |
+| 05 | GET, POST, PUT, and DELETE routes | [Node HTTP CRUD](experiments/experiment-05-http-crud/). |
+| 06 | Express routes serving separate HTML pages | [Express routing](experiments/experiment-06-express-routing/). |
+| 07 | Create studentDB and its students collection | No matching file found. |
+| 08 | Run CRUD operations on the students collection | No matching file found. |
+| 09 | Build a student REST API with Express and MongoDB | No matching file found. |
+| 10 | Publish the Express and MongoDB project | No matching project found. |
 
 ## Prerequisites
 
@@ -57,26 +52,16 @@ web-dev-sem-3-main/
 - Optional: `curl` or Postman to test the HTTP servers
 - Optional: VS Code with the Live Preview extension for the HTML files
 
-Install dependencies for the project root (adds `nodemon`):
+From the repository root, run **npm ci** to install the GraphQL dependencies. Run **npm install --prefix experiments** to install the optional nodemon helper. For Experiment 6, run **npm ci --prefix experiments/experiment-06-express-routing**.
 
-```bash
-cd web-dev-sem-3
-npm install
-```
-
-Install dependencies for Experiment 6 (adds `express`):
-
-```bash
-cd experiment-6
-npm install
-```
+Run the Node commands below from the repository root unless the example changes directories.
 
 ---
 
 ## Node.js Experiments
 
 ### Experiment 1: Event Emitter
-**Location:** `web-dev-sem-3/exp1-event-emitter/`
+**Location:** `experiments/experiment-01-event-emitter/`
 
 **Aim:** Create and handle custom events using Node's `EventEmitter`.
 
@@ -90,8 +75,8 @@ npm install
 
 **Run:**
 ```bash
-node web-dev-sem-3/exp1-event-emitter/eventemitter.js
-node web-dev-sem-3/exp1-event-emitter/exp1.js
+node experiments/experiment-01-event-emitter/eventemitter.js
+node experiments/experiment-01-event-emitter/exp1.js
 ```
 
 **Expected output:**
@@ -107,7 +92,7 @@ saurav hovered
 ---
 
 ### Experiment 2: File System
-**Location:** `web-dev-sem-3/exp2-file-system/`
+**Location:** `experiments/experiment-02-file-system/`
 
 **Aim:** Perform file operations using synchronous, callback-based, and promise-based approaches.
 
@@ -123,11 +108,11 @@ saurav hovered
 
 **Run:**
 ```bash
-node web-dev-sem-3/exp2-file-system/sync/fs_sync.js
-node web-dev-sem-3/exp2-file-system/async/async_fs.js
-node web-dev-sem-3/exp2-file-system/async/promises_then_catch.js
+node experiments/experiment-02-file-system/sync/fs_sync.js
+node experiments/experiment-02-file-system/async/async_fs.js
+node experiments/experiment-02-file-system/async/promises_then_catch.js
 ```
-Or with nodemon scripts from `web-dev-sem-3/`:
+Or with nodemon scripts from `experiments/`:
 ```bash
 npm run start:exp2-sync
 npm run start:exp2-async
@@ -145,7 +130,7 @@ Several operations in these files are commented out. Uncomment the section you w
 ---
 
 ### Experiment 3: Basic HTTP Server
-**Location:** `web-dev-sem-3/exp-3-https/https-server.js`
+**Location:** `experiments/experiment-03-http-server/http-server.js`
 
 **Aim:** Build a web server with Node's core `http` module and set custom response headers.
 
@@ -153,7 +138,7 @@ Several operations in these files are commented out. Uncomment the section you w
 
 **Run:**
 ```bash
-node web-dev-sem-3/exp-3-https/https-server.js
+node experiments/experiment-03-http-server/http-server.js
 ```
 
 **Test:**
@@ -165,8 +150,15 @@ curl -i http://localhost:3001
 
 ---
 
+### Experiment 4: GraphQL API
+
+Run **npm ci** from the repository root, then run **node experiments/experiment-04-graphql/GRAPHQL.js**. Open [GraphiQL on port 4000](http://localhost:4000/graphql) and try the query **{ students { id name } }**. The example stores students in memory.
+
+---
+
+
 ### Experiment 5: CRUD with HTTP Methods
-**Location:** `exp5/exp5.js`
+**Location:** `experiments/experiment-05-http-crud/exp5.js`
 
 **Aim:** Handle GET, POST, PUT, and DELETE requests on a single route without a framework.
 
@@ -174,7 +166,7 @@ curl -i http://localhost:3001
 
 **Run:**
 ```bash
-node exp5/exp5.js
+node experiments/experiment-05-http-crud/exp5.js
 ```
 The server starts at `http://localhost:3000`.
 
@@ -199,7 +191,7 @@ curl http://localhost:3000/other                      # unknown route
 ---
 
 ### Experiment 6: Express Routing
-**Location:** `experiment-6/`
+**Location:** `experiments/experiment-06-express-routing/`
 
 **Aim:** Serve multiple HTML pages through Express routes.
 
@@ -214,7 +206,7 @@ curl http://localhost:3000/other                      # unknown route
 
 **Run:**
 ```bash
-cd experiment-6
+cd experiments/experiment-06-express-routing
 npm install
 node server.js
 ```
@@ -222,14 +214,14 @@ Open `http://localhost:3000` in a browser. The Home page links to About and Cont
 
 ---
 
-### Assignment 2: Student Events
-**Location:** `assignment-2/assignment2.js`
+## Assignment 2: Student Events
+**Location:** `assignments/assignment-02-student-events/assignment2.js`
 
 **Aim:** Model a student session using custom events.
 
 **Run:**
 ```bash
-node assignment-2/assignment2.js
+node assignments/assignment-02-student-events/assignment2.js
 ```
 
 **Expected output:**
@@ -242,12 +234,12 @@ Exiting application
 
 ---
 
-## Browser Experiments
+## Browser Assignments and Classwork
 
 Open each HTML file directly in a browser, or use the VS Code Live Preview extension. Open the browser console (F12) to see logged output.
 
 ### Assignment 1: Quiz Forms
-**Location:** `web-dev-sem-3/assignment_1/`
+**Location:** `assignments/assignment-01-quiz-forms/`
 
 **Aim:** Build a multi-page quiz using HTML forms, CSS, and JavaScript events.
 
@@ -270,7 +262,7 @@ Open each HTML file directly in a browser, or use the VS Code Live Preview exten
 ---
 
 ### JavaScript Basics
-**Location:** `web-dev-sem-3/js-basics/`
+**Location:** `classwork/js-basics/`
 
 | Folder | Aim | How to use |
 |---|---|---|
@@ -283,7 +275,7 @@ Open each HTML file directly in a browser, or use the VS Code Live Preview exten
 ---
 
 ### DOM and Events
-**Location:** `web-dev-sem-3/dom-and-events/`
+**Location:** `classwork/dom-and-events/`
 
 | Folder | File | Aim | How to use |
 |---|---|---|---|
@@ -296,7 +288,7 @@ Open each HTML file directly in a browser, or use the VS Code Live Preview exten
 ---
 
 ## Miscellaneous Files
-**Location:** `web-dev-sem-3/misc/`
+**Location:** `classwork/misc/`
 
 Practice scripts used while learning: file system practice (`exp2.js`, `new.js`), an event-based DOM simulator (`domsimulator.js`), a prompt-based calculator (`first.html`), and function scope practice (`second.html`).
 
@@ -306,17 +298,18 @@ Practice scripts used while learning: file system practice (`exp2.js`, `new.js`)
 
 | Experiment | Command | Port |
 |---|---|---|
-| Exp 1: Event Emitter | `node web-dev-sem-3/exp1-event-emitter/eventemitter.js` | - |
-| Exp 2: File System | `node web-dev-sem-3/exp2-file-system/sync/fs_sync.js` | - |
-| Exp 3: HTTP Server | `node web-dev-sem-3/exp-3-https/https-server.js` | 3001 |
-| Exp 5: CRUD Server | `node exp5/exp5.js` | 3000 |
-| Exp 6: Express | `cd experiment-6 && node server.js` | 3000 |
-| Assignment 2 | `node assignment-2/assignment2.js` | - |
+| Exp 1: Event Emitter | `node experiments/experiment-01-event-emitter/eventemitter.js` | - |
+| Exp 2: File System | `node experiments/experiment-02-file-system/sync/fs_sync.js` | - |
+| Exp 3: HTTP Server | `node experiments/experiment-03-http-server/http-server.js` | 3001 |
+| Exp 4: GraphQL | `node experiments/experiment-04-graphql/GRAPHQL.js` | 4000 |
+| Exp 5: CRUD Server | `node experiments/experiment-05-http-crud/exp5.js` | 3000 |
+| Exp 6: Express | `cd experiments/experiment-06-express-routing && node server.js` | 3000 |
+| Assignment 2 | `node assignments/assignment-02-student-events/assignment2.js` | - |
 
 **Tips**
 - Exp 5 and Exp 6 both use port 3000, so stop one server before starting the other.
 - Press `Ctrl + C` to stop a running server.
-- Use `npm run dev` inside `web-dev-sem-3/` to run nodemon on the watched folders.
+- Use `npm run dev` inside `experiments/` to run nodemon on the watched folders.
 
 ## Tech Stack
 Node.js, Express 5, HTML5, CSS3, JavaScript (ES6+), nodemon
