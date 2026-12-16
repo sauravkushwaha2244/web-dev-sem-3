@@ -15,6 +15,7 @@ A collection of Node.js and browser JavaScript lab experiments covering events, 
   - [Experiment 6: Express Routing](#experiment-6-express-routing)
 - [Assignment 2: Student Events](#assignment-2-student-events)
 - [Student API Assignment](#student-api-assignment)
+- [Middleware Assignment](#middleware-assignment)
 - [Browser Assignments and Classwork](#browser-assignments-and-classwork)
   - [Assignment 1: Quiz Forms](#assignment-1-quiz-forms)
   - [JavaScript Basics](#javascript-basics)
@@ -26,7 +27,7 @@ A collection of Node.js and browser JavaScript lab experiments covering events, 
 
 ## Project Structure
 
-- [Assignments](assignments/) contains the quiz forms, student session events, and student REST API assignments.
+- [Assignments](assignments/) contains the quiz forms, student session events, student REST API, and Express middleware assignments.
 - [Experiments](experiments/) contains the numbered Node.js labs.
 - [Classwork](classwork/) contains JavaScript, DOM and events practice, miscellaneous examples, and reference material.
 
@@ -249,6 +250,24 @@ node assignments/api_assignment/server.js
 Open [the students endpoint](http://localhost:3000/students). Experiments 5 and 6 also use port 3000. Run one server at a time.
 
 Source: [Vatsal Dubey's api_assignment](https://github.com/vatsaldubeywk-sys/web-dev-sem-3/tree/11f5e3f7360817d2c23a78af0fe361ab5855dd2b/api_assignment).
+
+---
+
+
+## Middleware Assignment
+
+The [Express middleware assignment](assignments/middleware/) logs request methods and URLs, serves static CSS, and returns a custom 404 page.
+
+Run from the repository root:
+
+~~~bash
+npm ci --prefix assignments/middleware
+npm start --prefix assignments/middleware
+~~~
+
+Open [the home page](http://localhost:3000/). Stop any other app using port 3000 before starting the server.
+
+Source: [Rohit-B07's Assignment 3](https://github.com/Rohit-B07/CSE-DS-SEM-3-FSD/tree/36e41dace9ba16749ec51545283395450255a13d/FSD%20Assignment/Assignment-3).
 
 ---
 
