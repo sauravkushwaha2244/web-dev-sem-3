@@ -1,0 +1,17 @@
+{
+  "name": "experiment-10-student-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student records API using Express and MongoDB",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0"
+  }
+}
