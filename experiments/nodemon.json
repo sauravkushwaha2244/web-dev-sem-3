@@ -1,8 +1,7 @@
 {
   "watch": [
-    "exp1-event-emitter",
-    "exp2-file-system",
-    "misc"
+    "experiment-01-event-emitter",
+    "experiment-02-file-system"
   ],
   "ext": "js,json",
   "ignore": [
